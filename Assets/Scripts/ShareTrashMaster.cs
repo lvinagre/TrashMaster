@@ -11,7 +11,7 @@ public class ShareTrashMaster : MonoBehaviour
 		if (!FB.IsInitialized) {
 			FB.Init (ShareInitComplete);
 		} else {
-			FB.ActivateApp ();
+			ShareInitComplete ();
 		}
 	}
 
@@ -23,6 +23,8 @@ public class ShareTrashMaster : MonoBehaviour
 				new List<string> (){ "publish_actions" },
 				AuthCallback
 			);
+		} else {
+			StartShare ();
 		}
 	}
 
@@ -31,9 +33,10 @@ public class ShareTrashMaster : MonoBehaviour
 		if (FB.IsLoggedIn) {
 			FB.FeedShare (
 				linkName: "Trash Master",
-				linkDescription: "I've been learning about recycling with Trash Master and got up to " + Game.score +
-				".\n Why don't you test your knowledge too?",
+				linkDescription: "I've been learning about recycling with Trash Master and scored " + Game.score +
+				" points. Why don't you test your knowledge too?",
 				link: new System.Uri ("https://play.google.com/store/apps/details?id=com.lvinagre.trashmaster"),
+				picture: new System.Uri ("https://lh3.googleusercontent.com/A89T66OmyAhw2HijJ8VdU17qQoaBXkxHgvp9wmyF7XlLKfWfaRGbS-DfoAjryvOkkfA=w300-rw"),
 				callback: ShareCallback
 			);
 		}
