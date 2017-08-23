@@ -31,12 +31,8 @@ public class ShareTrashMaster : MonoBehaviour
 	private void AuthCallback (ILoginResult result)
 	{
 		if (FB.IsLoggedIn) {
-			FB.FeedShare (
-				linkName: "Trash Master",
-				linkDescription: "I've been learning about recycling with Trash Master and scored " + Game.score +
-				" points. Why don't you test your knowledge too?",
-				link: new System.Uri ("https://play.google.com/store/apps/details?id=com.lvinagre.trashmaster"),
-				picture: new System.Uri ("https://lh3.googleusercontent.com/A89T66OmyAhw2HijJ8VdU17qQoaBXkxHgvp9wmyF7XlLKfWfaRGbS-DfoAjryvOkkfA=w300-rw"),
+			FB.ShareLink (
+				contentURL: new System.Uri ("https://play.google.com/store/apps/details?id=com.lvinagre.trashmaster"),
 				callback: ShareCallback
 			);
 		}
